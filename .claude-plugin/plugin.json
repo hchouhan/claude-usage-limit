@@ -1,6 +1,6 @@
 {
   "name": "usage-limit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Gives Claude your 5-hour and weekly usage so it can stay inside limits you set.",
   "license": "MIT",
   "keywords": [

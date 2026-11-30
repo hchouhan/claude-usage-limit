@@ -9,10 +9,9 @@ Gives Claude your 5-hour and weekly plan usage, so you can say "finish this task
 
 ## Install
 ```
-claude plugin marketplace add hchouhan/claude-usage-limit
-claude plugin install usage-limit@usage-limit-marketplace
+claude plugin marketplace add hchouhan/claude-usage-limit && claude plugin install usage-limit@usage-limit-marketplace
 ```
-Then run `/limit setup` once and add the `statusLine` snippet it shows to `~/.claude/settings.json`.
+Then type `/limit setup` once. That's it.
 
 ## Use it (one command)
 - `/limit` shows usage and limits
