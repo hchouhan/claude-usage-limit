@@ -1,0 +1,17 @@
+{
+  "name": "usage-limit-marketplace",
+  "owner": {
+    "name": "Harish Chouhan"
+  },
+  "plugins": [
+    {
+      "name": "usage-limit",
+      "source": "./",
+      "description": "Gives Claude your 5-hour and weekly usage so it can stay inside limits you set.",
+      "author": {
+        "name": "Harish Chouhan"
+      }
+    }
+  ],
+  "description": "Usage-limit plugin for Claude Code"
+}
