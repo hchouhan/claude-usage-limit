@@ -12,11 +12,13 @@ Gives Claude your 5-hour and weekly plan usage, so you can say "finish this task
 claude plugin marketplace add hchouhan/claude-usage-limit
 claude plugin install usage-limit@usage-limit-marketplace
 ```
-Then run `/usage-setup` once and add the `statusLine` snippet it shows to `~/.claude/settings.json`.
+Then run `/limit setup` once and add the `statusLine` snippet it shows to `~/.claude/settings.json`.
 
-## Set limits
-`/usage-limit 80 90` = stop at 80% of the 5-hour window, 90% of the week.
-Add `warn` as a third value to only remind Claude instead of blocking: `/usage-limit 80 90 warn`.
+## Use it (one command)
+- `/limit` shows usage and limits
+- `/limit 80` stops at 80% for both windows
+- `/limit 80 90` 80% of the 5-hour window, 90% of the week
+- `/limit warn` only reminds Claude, `/limit block` stops it (default)
 
 ## Notes
 - Needs `jq`.
