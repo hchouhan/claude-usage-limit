@@ -6,19 +6,22 @@ DIR="${CLAUDE_USAGE_LIMIT_DIR:-$HOME/.claude/usage-limit}"
 mkdir -p "$DIR"
 input=$(cat)
 
-if command -v jq >/dev/null 2>&1; then
+if ! command -v jq >/dev/null 2>&1; then echo "usage: install jq"; exit 0; fi
+
+u5=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty' 2>/dev/null)
+u7=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty' 2>/dev/null)
+
+# Only save when this payload has usage. Never overwrite good data with nothing.
+if [ -n "$u5$u7" ]; then
+  tmp=$(mktemp "$DIR/usage.XXXXXX") && \
   echo "$input" | jq -c --argjson now "$(date +%s)" '{
     five_hour: (.rate_limits.five_hour // null),
     seven_day: (.rate_limits.seven_day // null),
     updated_at: $now
-  }' > "$DIR/usage.json.tmp" 2>/dev/null && mv "$DIR/usage.json.tmp" "$DIR/usage.json"
-
-  u5=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
-  u7=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
-  out=""
-  [ -n "$u5" ] && out="5h ${u5%.*}%"
-  [ -n "$u7" ] && out="${out:+$out · }week ${u7%.*}%"
-  echo "${out:-usage: n/a}"
-else
-  echo "usage: install jq"
+  }' > "$tmp" 2>/dev/null && jq -e . "$tmp" >/dev/null 2>&1 && mv "$tmp" "$DIR/usage.json" || rm -f "$tmp"
 fi
+
+out=""
+[ -n "$u5" ] && out="5h ${u5%.*}%"
+[ -n "$u7" ] && out="${out:+$out · }week ${u7%.*}%"
+echo "${out:-usage: n/a}"
